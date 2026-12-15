@@ -1,0 +1,49 @@
+{
+  "version": "0.3.0",
+  "environment": "local",
+  "records": [
+    {
+      "id": "86ac51f0-41fa-4e77-97ab-a1aa3e9f733f",
+      "profile": "strict",
+      "status": "timeout",
+      "duration_ms": 3072
+    },
+    {
+      "id": "fb7f6f91-02ff-4789-a4ae-2ead361c9c38",
+      "profile": "strict",
+      "status": "ok",
+      "duration_ms": 398
+    },
+    {
+      "id": "91cbf436-8410-4cba-97f3-98204f1d8c53",
+      "profile": "standard",
+      "status": "error",
+      "duration_ms": 425
+    }
+  ],
+  "warmup_ms": 526.93,
+  "response_ms": [
+    520.47,
+    483.92,
+    476.42,
+    448.54,
+    434.52,
+    395.08,
+    453.09,
+    396.63,
+    448.23,
+    404.11,
+    445.59,
+    389.93,
+    435.92,
+    438.25,
+    401.88,
+    414.48,
+    459.32,
+    444.41,
+    442.55,
+    398.88
+  ],
+  "within_5s": 20,
+  "p95_ms": 483.92
+}

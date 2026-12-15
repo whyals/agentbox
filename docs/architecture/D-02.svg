@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1160" height="510" viewBox="0 0 1160 510" font-family="Arial, sans-serif"><rect width="1160" height="510" fill="white"/>
 <text x="32" y="46" text-anchor="start" font-size="27" font-weight="700" fill="#17232a">D-02   /   Компоненты и границы доверия</text>
-<text x="32" y="80" text-anchor="start" font-size="17" font-weight="400" fill="#455861">КТ-2   ·   0.2.0   ·   14.12.2026   ·   ADR-001–003 · NFR-001–003, 005–009</text>
+<text x="32" y="80" text-anchor="start" font-size="17" font-weight="400" fill="#455861">КТ-3   ·   0.3.0   ·   15.12.2026   ·   ADR-001–003 · NFR-001–003, 005–009</text>
 <rect x="229" y="113" width="671" height="320" rx="10" stroke="#718691" stroke-width="1.5" stroke-dasharray="7 5" fill="#ffffff"/>
 <text x="245" y="139" text-anchor="start" font-size="17" font-weight="700" fill="#17232a">Доверенная зона API</text>
 <rect x="24" y="178" width="132" height="80" rx="8" fill="#eff3f5" stroke="#bcc9cf"/>
