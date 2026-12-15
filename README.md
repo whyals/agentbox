@@ -91,7 +91,7 @@ python -m pytest -q --cov=src --cov-report=term-missing
 | КТ | Тег | SHA | Материалы |
 |---|---|---|---|
 | КТ-1 | [`cp1-r2`](https://github.com/whyals/agentbox/tree/cp1-r2) | [`eaa866b`](https://github.com/whyals/agentbox/commit/eaa866bf058132b63133a4d081697eece52651b3) | [Отчёт](KT1.pdf) · [Требования и сценарии](#кт-1) |
-| КТ-2 | [`cp2`](https://github.com/whyals/agentbox/tree/cp2) | [`d053acf`](https://github.com/whyals/agentbox/commit/d053acf1773879688912ad2f96d9d65ee943a4d6) | [Архитектура и API](#кт-2) · [CI](https://github.com/whyals/agentbox/actions/runs/49440597760) · [Самопроверка](https://github.com/whyals/agentbox/pull/2) |
+| КТ-2 | [`cp2`](https://github.com/whyals/agentbox/tree/cp2) | [`d053acf`](https://github.com/whyals/agentbox/commit/d053acf1773879688912ad2f96d9d65ee943a4d6) | [Архитектура и API](#кт-2) · [CI](https://github.com/whyals/agentbox/actions/runs/49440597760) |
 | КТ-3 | — | — | — |
 | КТ-4 | — | — | — |
 
