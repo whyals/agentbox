@@ -8,7 +8,7 @@ from uuid import uuid4
 
 from src.domain import Limits, Status
 
-IMAGE = os.getenv("RUNNER_IMAGE", "agentbox-runner:0.3.0")
+IMAGE = os.getenv("RUNNER_IMAGE", "agentbox-runner:0.4.0")
 
 
 def collect(proc: subprocess.Popen[bytes], deadline: float, limit: int) -> tuple[Status, str]:

@@ -1,0 +1,55 @@
+2026-12-15 14:29:17 MSK
+29.2.1 aarch64 4 6198099968
+Docker Compose version 2.28.0
+Python 3.11.9
+[agentbox-api:cp3-2dac89e] sha256:f5761b8bdd5e90c188817851ebe752aaabc78d233d8b2adbe2a54688917d2809
+[agentbox-runner:cp3-2dac89e] sha256:2cc7e97af6d475599059d146c35ecf72d04733e22b6b5281c24812484afada81
+[agentbox-api:0.4.0] sha256:b2b89d90552dabf197472087c99f28bcb06d05fee8ef705858d025f30f98441e
+[agentbox-runner:0.4.0] sha256:8d696ce7cc88ceb9801c0d0e96b913d6fed48b7024a31b362359a51ff7c92d78
+Name             Stmts   Miss  Cover
+------------------------------------
+src/domain.py       36      0   100%
+src/service.py      40      0   100%
+------------------------------------
+TOTAL               76      0   100%
+Install 1 ab4test8b1c7d4e89n1
+{'status': 'ok'}
+{'id': 'f57a0329-bd69-4187-ab77-76db98c8d238', 'profile': 'standard', 'status': 'ok', 'duration_ms': 961, 'output': '0\n'}
+AT-001 profiles, 401 OK
+AT-002 timeout, 429 OK
+AT-003 ok, error, 422 OK
+AT-004 three records, restart OK
+NFR-010 20/20, p95 578.51 ms
+NFR-008 no remaining runner containers
+      26
+fe3c8b1c5d5f463094c71689d96250615ea8d764ca34a1a7b0385d8b04fbc146  -
+Install 2 ab4test8b1c7d4e89n2
+{'status': 'ok'}
+{'id': '70c0510f-b692-4cf1-a344-f3d89b64dd07', 'profile': 'standard', 'status': 'ok', 'duration_ms': 487, 'output': '0\n'}
+Restore into empty volume
+fe3c8b1c5d5f463094c71689d96250615ea8d764ca34a1a7b0385d8b04fbc146  -
+Rollback 0.3.0
+agentbox-api:cp3-2dac89e
+fe3c8b1c5d5f463094c71689d96250615ea8d764ca34a1a7b0385d8b04fbc146  -
+{'status': 'ok'}
+{'id': '8ad81c7e-2cee-4097-bb5f-1d8194b3bc6c', 'profile': 'standard', 'status': 'ok', 'duration_ms': 515, 'output': '0\n'}
+Return 0.4.0
+f282d2b433d1599fd47345d1cac37cbf9d167af060d6e334b55d628e505727e3  -
+{'status': 'ok'}
+{'id': '117c89e7-7d2c-403a-b2ce-dca482fbafcd', 'profile': 'standard', 'status': 'ok', 'duration_ms': 469, 'output': '0\n'}
+2026-12-15 14:31:07 MSK
+$ docker-compose images api
+CONTAINER                        REPOSITORY          TAG                 IMAGE ID            SIZE
+ab4test8b1c7d4e89restore-api-1   agentbox-api        0.4.0               b2b89d90552d        37.8MB
+$ python -u api/demo.py
+/health 200 {"status": "ok"}
+/v1/profiles 200 {"strict": {"seconds": 3, "max_seconds": 3, "memory_mb": 128, "cpus": 0.5, "processes": 16, "output_bytes": 16384}, "standard": {"seconds": 10, "max_seconds": 10, "memory_mb": 256, "cpus": 0.5, "processes": 16, "output_bytes": 16384}}
+/v1/execute 200 {"id": "78d5939c-1f88-4a7d-a7e2-37c8bda948c3", "profile": "strict", "status": "timeout", "duration_ms": 3071, "output": ""}
+/v1/execute 200 {"id": "c5a3445a-f736-4b6c-88c9-4f34cfa52708", "profile": "strict", "status": "ok", "duration_ms": 454, "output": "0\n"}
+/v1/execute 200 {"id": "cef9d236-3a6f-4c71-8996-bce0fcd08bd6", "profile": "standard", "status": "error", "duration_ms": 446, "output": "Traceback (most recent call last):\n  File \"/tmp/main.py\", line 1, in <module>\n    1/0\n    ~^~\nZeroDivisionError: division by zero\n"}
+/v1/execute 422 {"detail": "Timeout exceeds profile limit"}
+$ docker-compose exec -T api tail -3 /data/audit.jsonl
+{"timestamp": "2026-12-15T11:31:04.979604+00:00", "id": "78d5939c-1f88-4a7d-a7e2-37c8bda948c3", "profile": "strict", "status": "timeout", "duration_ms": 3071}
+{"timestamp": "2026-12-15T11:31:05.445184+00:00", "id": "c5a3445a-f736-4b6c-88c9-4f34cfa52708", "profile": "strict", "status": "ok", "duration_ms": 454}
+{"timestamp": "2026-12-15T11:31:05.896179+00:00", "id": "cef9d236-3a6f-4c71-8996-bce0fcd08bd6", "profile": "standard", "status": "error", "duration_ms": 446}
+DONE

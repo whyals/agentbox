@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1160" height="510" viewBox="0 0 1160 510" font-family="Arial, sans-serif"><rect width="1160" height="510" fill="white"/>
 <text x="32" y="46" text-anchor="start" font-size="27" font-weight="700" fill="#17232a">D-06   /   Запись журнала</text>
-<text x="32" y="80" text-anchor="start" font-size="17" font-weight="400" fill="#455861">КТ-3   ·   0.3.0   ·   15.12.2026   ·   ADR-002 · NFR-006, 013</text>
+<text x="32" y="80" text-anchor="start" font-size="17" font-weight="400" fill="#455861">КТ-4   ·   0.4.0   ·   15.12.2026   ·   ADR-002 · NFR-006, 013</text>
 <rect x="50" y="108" width="1060" height="335" rx="10" stroke="#718691" stroke-width="1.5" stroke-dasharray="7 5" fill="#ffffff"/>
 <text x="66" y="134" text-anchor="start" font-size="17" font-weight="700" fill="#17232a">audit.jsonl   /   Одна строка JSON на завершённый запуск</text>
 <rect x="68" y="150" width="1024" height="46" fill="#e3eaee"/>
