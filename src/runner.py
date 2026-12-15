@@ -32,6 +32,21 @@ def collect(proc: subprocess.Popen[bytes], deadline: float, limit: int) -> tuple
     return ("ok" if rc == 0 else "error"), buf.decode("utf8", "replace").replace("\x00", "�")
 
 
+def oom_killed(name: str, returncode: int | None) -> bool:
+    for delay in (0, 0.05, 0.15, 0.3) if returncode == 137 else (0,):
+        if delay:
+            time.sleep(delay)
+        state = subprocess.run(
+            ["docker", "inspect", "--format", "{{.State.OOMKilled}}", name],
+            check=True,
+            capture_output=True,
+            timeout=3,
+        )
+        if state.stdout.strip() == b"true":
+            return True
+    return False
+
+
 def execute(code: str, limits: Limits, stdin: str) -> tuple[Status, str]:
     name = "agentbox-" + uuid4().hex
     cmd = [
@@ -65,15 +80,8 @@ def execute(code: str, limits: Limits, stdin: str) -> tuple[Status, str]:
         ) as proc:
             try:
                 status, output = collect(proc, deadline, limits.output_bytes)
-                if status == "error":
-                    state = subprocess.run(
-                        ["docker", "inspect", "--format", "{{.State.OOMKilled}}", name],
-                        check=True,
-                        capture_output=True,
-                        timeout=3,
-                    )
-                    if state.stdout.strip() == b"true":
-                        return "memory_limit", ""
+                if status == "error" and oom_killed(name, proc.returncode):
+                    return "memory_limit", ""
                 return status, output
             except subprocess.TimeoutExpired:
                 return "timeout", ""

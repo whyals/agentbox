@@ -1,9 +1,11 @@
 import os
+from unittest.mock import Mock
 from uuid import uuid4
 
 import pytest
 
 from src.domain import PROFILES, Result, TimeoutExceeded
+from src.runner import oom_killed
 from src.service import record
 
 
@@ -40,3 +42,18 @@ def test_partial_write_keeps_previous_records(tmp_path, monkeypatch):
         with pytest.raises(OSError):
             record(result, path)
     assert path.read_bytes() == original
+
+
+def test_delayed_oom_confirmation(monkeypatch):
+    inspect = Mock(side_effect=[Mock(stdout=b"false"), Mock(stdout=b"true")])
+    monkeypatch.setattr("src.runner.subprocess.run", inspect)
+    monkeypatch.setattr("src.runner.time.sleep", Mock())
+    assert oom_killed("example", 137)
+    assert inspect.call_count == 2
+
+
+def test_exit_code_alone_is_not_oom(monkeypatch):
+    inspect = Mock(return_value=Mock(stdout=b"false"))
+    monkeypatch.setattr("src.runner.subprocess.run", inspect)
+    monkeypatch.setattr("src.runner.time.sleep", Mock())
+    assert not oom_killed("example", 137)
