@@ -105,7 +105,7 @@ python -m pytest -q --cov=src --cov-report=term-missing
 |---|---|---|---|
 | КТ-1 | [`cp1-r2`](https://github.com/whyals/agentbox/tree/cp1-r2) | [`eaa866b`](https://github.com/whyals/agentbox/commit/eaa866bf058132b63133a4d081697eece52651b3) | [Отчёт](KT1.pdf) · [Требования и сценарии](#кт-1) |
 | КТ-2 | [`cp2`](https://github.com/whyals/agentbox/tree/cp2) | [`d053acf`](https://github.com/whyals/agentbox/commit/d053acf1773879688912ad2f96d9d65ee943a4d6) | [Архитектура и API](#кт-2) · [CI](https://github.com/whyals/agentbox/actions/runs/49440597760) |
-| КТ-3 | `cp3` | — | [MVP и CI/CD](#кт-3) |
+| КТ-3 | [`cp3`](https://github.com/whyals/agentbox/tree/cp3) | [`2dac89e`](https://github.com/whyals/agentbox/commit/2dac89ed3941c4ab6986e3d63e449dcec8ce79c3) | [MVP и CI/CD](#кт-3) · [CI](https://github.com/whyals/agentbox/actions/runs/49465409585) |
 | КТ-4 | — | — | — |
 
 При разработке проекта использовался ИИ для помощи в проектировании, реализации отдельных модулей, тестировании и подготовке документации.
