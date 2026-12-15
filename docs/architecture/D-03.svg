@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="510" viewBox="0 0 1160 510" font-family="Arial, sans-serif"><rect width="1160" height="510" fill="white"/>
+<text x="32" y="46" text-anchor="start" font-size="27" font-weight="700" fill="#17232a">D-03   /   Развёртывание на учебном стенде</text>
+<text x="32" y="80" text-anchor="start" font-size="17" font-weight="400" fill="#455861">КТ-2   ·   0.2.0   ·   14.12.2026   ·   ADR-003 · NFR-004, 005, 009, 011, 013, 014</text>
+<rect x="237" y="105" width="898" height="342" rx="10" stroke="#718691" stroke-width="1.5" stroke-dasharray="7 5" fill="#ffffff"/>
+<text x="253" y="131" text-anchor="start" font-size="17" font-weight="700" fill="#17232a">Linux ВМ · Docker Engine · 4 CPU и 6 ГБ памяти</text>
+<rect x="22" y="169" width="193" height="80" rx="8" fill="#eff3f5" stroke="#bcc9cf"/>
+<text x="118.5" y="201" text-anchor="middle" font-size="19" font-weight="700" fill="#17232a">Клиент на хосте</text>
+<text x="118.5" y="227" text-anchor="middle" font-size="16" font-weight="400" fill="#455861">127.0.0.1:18084</text>
+<rect x="354" y="169" width="301" height="80" rx="8" fill="#eff3f5" stroke="#bcc9cf"/>
+<text x="504.5" y="201" text-anchor="middle" font-size="19" font-weight="700" fill="#17232a">agentbox-api:cp2</text>
+<text x="504.5" y="227" text-anchor="middle" font-size="16" font-weight="400" fill="#455861">FastAPI · порт 8080</text>
+<path d="M215 218 H354 m-9 -5 l9 5 l-9 5" stroke="#455861" stroke-width="2" fill="none"/>
+<text x="284.5" y="208" text-anchor="middle" font-size="16" font-weight="400" fill="#455861">HTTP</text>
+<rect x="835" y="169" width="275" height="80" rx="8" fill="#eff3f5" stroke="#bcc9cf"/>
+<text x="972.5" y="201" text-anchor="middle" font-size="19" font-weight="700" fill="#17232a">agentbox-runner:0.2.0</text>
+<text x="972.5" y="227" text-anchor="middle" font-size="16" font-weight="400" fill="#455861">UID 65534 · сеть отключена</text>
+<path d="M655 218 H835 m-9 -5 l9 5 l-9 5" stroke="#455861" stroke-width="2" fill="none"/>
+<text x="745.0" y="208" text-anchor="middle" font-size="16" font-weight="400" fill="#455861">Docker CLI *</text>
+<rect x="354" y="339" width="301" height="80" rx="8" fill="#eff3f5" stroke="#bcc9cf"/>
+<text x="504.5" y="371" text-anchor="middle" font-size="19" font-weight="700" fill="#17232a">Том audit</text>
+<text x="504.5" y="397" text-anchor="middle" font-size="16" font-weight="400" fill="#455861">/data/audit.jsonl</text>
+<path d="M504 249 V339 m-5 -9 l5 9 l5 -9" fill="none" stroke="#455861" stroke-width="2"/>
+<text x="516" y="299.0" text-anchor="start" font-size="16" font-weight="400" fill="#455861">Запись</text>
+<rect x="835" y="339" width="275" height="80" rx="8" fill="#eff3f5" stroke="#bcc9cf"/>
+<text x="972.5" y="371" text-anchor="middle" font-size="19" font-weight="700" fill="#17232a">Временный каталог</text>
+<text x="972.5" y="397" text-anchor="middle" font-size="16" font-weight="400" fill="#455861">tmpfs · /tmp/main.py</text>
+<path d="M972 249 V339 m-5 -9 l5 9 l5 -9" fill="none" stroke="#455861" stroke-width="2"/>
+<text x="984" y="299.0" text-anchor="start" font-size="16" font-weight="400" fill="#455861">Файл</text>
+<text x="295" y="285" text-anchor="start" font-size="15" font-weight="400" fill="#455861">API_KEY из среды</text>
+<text x="295" y="309" text-anchor="start" font-size="15" font-weight="400" fill="#455861">GET /health</text>
+<text x="658" y="285" text-anchor="start" font-size="15" font-weight="400" fill="#455861">0,5 ядра · 16 процессов</text>
+<text x="658" y="309" text-anchor="start" font-size="15" font-weight="400" fill="#455861">128 или 256 МБ</text>
+<text x="32" y="481" text-anchor="start" font-size="16" font-weight="400" fill="#455861">Легенда. Звёздочка обозначает сокет Docker. Он доступен только API. Стрелки показывают связи на стенде.</text>
+</svg>

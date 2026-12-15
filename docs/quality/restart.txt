@@ -1,0 +1,14 @@
+/health 200 {"status": "ok"}
+/v1/profiles 200 {"strict": {"seconds": 3, "max_seconds": 3, "memory_mb": 128, "cpus": 0.5, "processes": 16, "output_bytes": 16384}, "standard": {"seconds": 10, "max_seconds": 10, "memory_mb": 256, "cpus": 0.5, "processes": 16, "output_bytes": 16384}}
+/v1/execute 200 {"id": "f6c66b79-ffd5-42af-a45e-eeb71efa7c3d", "profile": "strict", "status": "timeout", "duration_ms": 3058, "output": ""}
+/v1/execute 200 {"id": "731a5e4b-b378-4246-930a-ce0f77f12763", "profile": "strict", "status": "ok", "duration_ms": 279, "output": "0\n"}
+/v1/execute 200 {"id": "beb26b46-f6d4-4a46-a4e3-75f9c3482c21", "profile": "standard", "status": "error", "duration_ms": 282, "output": "Traceback (most recent call last):\n  File \"/tmp/main.py\", line 1, in <module>\n    1/0\n    ~^~\nZeroDivisionError: division by zero\n"}
+/v1/execute 422 {"detail": "Timeout exceeds profile limit"}
+
+Журнал перед перезапуском (показано только время UTC без даты)
+{"timestamp": "14:13:32.773565+00:00", "id": "f6c66b79-ffd5-42af-a45e-eeb71efa7c3d", "profile": "strict", "status": "timeout", "duration_ms": 3058}
+{"timestamp": "14:13:33.059012+00:00", "id": "731a5e4b-b378-4246-930a-ce0f77f12763", "profile": "strict", "status": "ok", "duration_ms": 279}
+{"timestamp": "14:13:33.345441+00:00", "id": "beb26b46-f6d4-4a46-a4e3-75f9c3482c21", "profile": "standard", "status": "error", "duration_ms": 282}
+
+После docker compose restart api и повторного ожидания готовности сравнение cmp завершилось с кодом 0.
+Контейнеров от образа agentbox-runner:0.2.0 после прогона — 0.

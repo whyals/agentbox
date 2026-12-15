@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="510" viewBox="0 0 1160 510" font-family="Arial, sans-serif"><rect width="1160" height="510" fill="white"/>
+<text x="32" y="46" text-anchor="start" font-size="27" font-weight="700" fill="#17232a">D-01   /   Контекст сервиса</text>
+<text x="32" y="80" text-anchor="start" font-size="17" font-weight="400" fill="#455861">КТ-2   ·   0.2.0   ·   14.12.2026   ·   ADR-001, 003 · NFR-001, 006, 007</text>
+<rect x="408" y="109" width="348" height="335" rx="10" stroke="#718691" stroke-width="1.5" stroke-dasharray="7 5" fill="#ffffff"/>
+<text x="424" y="135" text-anchor="start" font-size="17" font-weight="700" fill="#17232a">Граница проекта</text>
+<rect x="28" y="162" width="210" height="80" rx="8" fill="#eff3f5" stroke="#bcc9cf"/>
+<text x="133.0" y="194" text-anchor="middle" font-size="19" font-weight="700" fill="#17232a">Разработчик</text>
+<text x="133.0" y="220" text-anchor="middle" font-size="16" font-weight="400" fill="#455861">Выбирает профиль</text>
+<rect x="28" y="345" width="210" height="80" rx="8" fill="#eff3f5" stroke="#bcc9cf"/>
+<text x="133.0" y="377" text-anchor="middle" font-size="19" font-weight="700" fill="#17232a">Агент или скрипт</text>
+<text x="133.0" y="403" text-anchor="middle" font-size="16" font-weight="400" fill="#455861">Передаёт программу</text>
+<path d="M133 242 V345 m-5 -9 l5 9 l5 -9" fill="none" stroke="#455861" stroke-width="2"/>
+<text x="145" y="298.5" text-anchor="start" font-size="16" font-weight="400" fill="#455861">Профиль</text>
+<rect x="434" y="172" width="296" height="80" rx="8" fill="#eff3f5" stroke="#bcc9cf"/>
+<text x="582.0" y="204" text-anchor="middle" font-size="19" font-weight="700" fill="#17232a">AgentBox</text>
+<text x="582.0" y="230" text-anchor="middle" font-size="16" font-weight="400" fill="#455861">API и управление запуском</text>
+<rect x="434" y="345" width="296" height="80" rx="8" fill="#eff3f5" stroke="#bcc9cf"/>
+<text x="582.0" y="377" text-anchor="middle" font-size="19" font-weight="700" fill="#17232a">Локальный журнал</text>
+<text x="582.0" y="403" text-anchor="middle" font-size="16" font-weight="400" fill="#455861">Поиск по ID разработчиком</text>
+<path d="M238 207 H434 m-9 -5 l9 5 l-9 5" stroke="#455861" stroke-width="2" fill="none"/>
+<text x="336.0" y="197" text-anchor="middle" font-size="16" font-weight="400" fill="#455861">GET /v1/profiles</text>
+<path d="M238 396 H380 V233 H434 m-9 -5 l9 5 l-9 5" stroke="#455861" fill="none" stroke-width="2"/>
+<text x="307" y="329" text-anchor="middle" font-size="16" font-weight="400" fill="#455861">POST /v1/execute</text>
+<path d="M582 252 V345 m-5 -9 l5 9 l5 -9" fill="none" stroke="#455861" stroke-width="2"/>
+<text x="594" y="303.5" text-anchor="start" font-size="16" font-weight="400" fill="#455861">Результат</text>
+<rect x="935" y="172" width="202" height="80" rx="8" fill="#eff3f5" stroke="#bcc9cf"/>
+<text x="1036.0" y="204" text-anchor="middle" font-size="19" font-weight="700" fill="#17232a">Docker Engine</text>
+<text x="1036.0" y="230" text-anchor="middle" font-size="16" font-weight="400" fill="#455861">Внешняя среда</text>
+<path d="M730 217 H935 m-9 -5 l9 5 l-9 5" stroke="#455861" stroke-width="2" fill="none"/>
+<text x="832.5" y="207" text-anchor="middle" font-size="16" font-weight="400" fill="#455861">Docker CLI</text>
+<text x="32" y="481" text-anchor="start" font-size="16" font-weight="400" fill="#455861">Легенда. Пунктир отделяет сервис от клиента и Docker. В ответ на запуск агент получает ID, статус и вывод.</text>
+</svg>

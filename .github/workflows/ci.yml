@@ -1,0 +1,41 @@
+name: AgentBox
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Static checks
+        run: |
+          ruff format --check src tests api bootstrap.py docs/architecture
+          ruff check src tests api bootstrap.py docs/architecture
+          mypy
+          python -m pip check
+          detect-secrets scan --all-files --exclude-files '(^|/)([.]git|[.]venv|[.]mypy_cache|[.]ruff_cache|__pycache__)/' . > "$RUNNER_TEMP/scan.json"
+          python -c 'import json,sys; hits=json.load(open(sys.argv[1]))["results"]; print(list(hits)); sys.exit(bool(hits))' "$RUNNER_TEMP/scan.json"
+      - name: Build and verify
+        run: |
+          export API_KEY="$(openssl rand -hex 24)"
+          docker compose --profile build build runner api
+          python -m pytest -q --cov=src --cov-report=term-missing --cov-report=xml --junitxml=junit.xml
+          docker compose up -d --wait api
+          python api/demo.py | tee demo.log
+          docker compose down
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: checks-${{ github.sha }}
+          path: |
+            coverage.xml
+            junit.xml
+            demo.log

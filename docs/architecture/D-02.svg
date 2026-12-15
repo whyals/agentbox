@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="510" viewBox="0 0 1160 510" font-family="Arial, sans-serif"><rect width="1160" height="510" fill="white"/>
+<text x="32" y="46" text-anchor="start" font-size="27" font-weight="700" fill="#17232a">D-02   /   Компоненты и границы доверия</text>
+<text x="32" y="80" text-anchor="start" font-size="17" font-weight="400" fill="#455861">КТ-2   ·   0.2.0   ·   14.12.2026   ·   ADR-001–003 · NFR-001–003, 005–009</text>
+<rect x="229" y="113" width="671" height="320" rx="10" stroke="#718691" stroke-width="1.5" stroke-dasharray="7 5" fill="#ffffff"/>
+<text x="245" y="139" text-anchor="start" font-size="17" font-weight="700" fill="#17232a">Доверенная зона API</text>
+<rect x="24" y="178" width="132" height="80" rx="8" fill="#eff3f5" stroke="#bcc9cf"/>
+<text x="90.0" y="210" text-anchor="middle" font-size="19" font-weight="700" fill="#17232a">Клиент</text>
+<text x="90.0" y="236" text-anchor="middle" font-size="16" font-weight="400" fill="#455861">Код и ключ</text>
+<rect x="241" y="178" width="172" height="80" rx="8" fill="#eff3f5" stroke="#bcc9cf"/>
+<text x="327.0" y="210" text-anchor="middle" font-size="19" font-weight="700" fill="#17232a">api.py</text>
+<text x="327.0" y="236" text-anchor="middle" font-size="16" font-weight="400" fill="#455861">Проверка ключа</text>
+<rect x="483" y="178" width="172" height="80" rx="8" fill="#eff3f5" stroke="#bcc9cf"/>
+<text x="569.0" y="210" text-anchor="middle" font-size="19" font-weight="700" fill="#17232a">service.py</text>
+<text x="569.0" y="236" text-anchor="middle" font-size="16" font-weight="400" fill="#455861">Лимит и блокировка</text>
+<rect x="715" y="178" width="172" height="80" rx="8" fill="#eff3f5" stroke="#bcc9cf"/>
+<text x="801.0" y="210" text-anchor="middle" font-size="19" font-weight="700" fill="#17232a">runner.py</text>
+<text x="801.0" y="236" text-anchor="middle" font-size="16" font-weight="400" fill="#455861">Docker CLI</text>
+<text x="801" y="291" text-anchor="middle" font-size="16" font-weight="700" fill="#17232a">NFR-003</text>
+<text x="801" y="316" text-anchor="middle" font-size="16" font-weight="400" fill="#455861">Вывод до 16 384 байт</text>
+<path d="M156 224 H241 m-9 -5 l9 5 l-9 5" stroke="#455861" stroke-width="2" fill="none"/>
+<text x="198.5" y="214" text-anchor="middle" font-size="16" font-weight="400" fill="#455861">HTTP</text>
+<path d="M413 224 H483 m-9 -5 l9 5 l-9 5" stroke="#455861" stroke-width="2" fill="none"/>
+<text x="448.0" y="214" text-anchor="middle" font-size="16" font-weight="400" fill="#455861">Script</text>
+<path d="M655 224 H715 m-9 -5 l9 5 l-9 5" stroke="#455861" stroke-width="2" fill="none"/>
+<text x="685.0" y="214" text-anchor="middle" font-size="16" font-weight="400" fill="#455861">Код</text>
+<rect x="241" y="334" width="172" height="80" rx="8" fill="#eff3f5" stroke="#bcc9cf"/>
+<text x="327.0" y="366" text-anchor="middle" font-size="19" font-weight="700" fill="#17232a">domain.py</text>
+<text x="327.0" y="392" text-anchor="middle" font-size="16" font-weight="400" fill="#455861">Модели и лимиты</text>
+<rect x="483" y="334" width="172" height="80" rx="8" fill="#eff3f5" stroke="#bcc9cf"/>
+<text x="569.0" y="366" text-anchor="middle" font-size="19" font-weight="700" fill="#17232a">Журнал</text>
+<text x="569.0" y="392" text-anchor="middle" font-size="16" font-weight="400" fill="#455861">audit.jsonl</text>
+<path d="M327 258 V334 m-5 -9 l5 9 l5 -9" fill="none" stroke="#455861" stroke-width="2"/>
+<text x="339" y="301.0" text-anchor="start" font-size="16" font-weight="400" fill="#455861">Проверка полей</text>
+<path d="M569 258 V334 m-5 -9 l5 9 l5 -9" fill="none" stroke="#455861" stroke-width="2"/>
+<text x="581" y="301.0" text-anchor="start" font-size="16" font-weight="400" fill="#455861">Запись итога</text>
+<rect x="951" y="178" width="187" height="80" rx="8" fill="#eff3f5" stroke="#bcc9cf"/>
+<text x="1044.5" y="210" text-anchor="middle" font-size="19" font-weight="700" fill="#17232a">Docker Engine</text>
+<text x="1044.5" y="236" text-anchor="middle" font-size="16" font-weight="400" fill="#455861">Создание среды</text>
+<path d="M887 224 H951 m-9 -5 l9 5 l-9 5" stroke="#455861" stroke-width="2" fill="none"/>
+<text x="919.0" y="214" text-anchor="middle" font-size="16" font-weight="400" fill="#455861">CLI</text>
+<path d="M1044 258 V334 m-5 -9 l5 9 l5 -9" fill="none" stroke="#455861" stroke-width="2"/>
+<text x="1056" y="301.0" text-anchor="start" font-size="16" font-weight="400" fill="#455861">Старт</text>
+<rect x="951" y="334" width="187" height="80" rx="8" fill="#eff3f5" stroke="#bcc9cf"/>
+<text x="1044.5" y="366" text-anchor="middle" font-size="19" font-weight="700" fill="#17232a">Исполнитель</text>
+<text x="1044.5" y="392" text-anchor="middle" font-size="16" font-weight="400" fill="#455861">Изолированный код</text>
+<text x="32" y="481" text-anchor="start" font-size="16" font-weight="400" fill="#455861">Легенда. Стрелки показывают вызовы. Исполнитель не получает ключ, доступ к журналу или сокету Docker.</text>
+</svg>

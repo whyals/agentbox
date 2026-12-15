@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="510" viewBox="0 0 1160 510" font-family="Arial, sans-serif"><rect width="1160" height="510" fill="white"/>
+<text x="32" y="46" text-anchor="start" font-size="27" font-weight="700" fill="#17232a">D-06   /   Запись журнала</text>
+<text x="32" y="80" text-anchor="start" font-size="17" font-weight="400" fill="#455861">КТ-2   ·   0.2.0   ·   14.12.2026   ·   ADR-002 · NFR-006, 013</text>
+<rect x="50" y="108" width="1060" height="335" rx="10" stroke="#718691" stroke-width="1.5" stroke-dasharray="7 5" fill="#ffffff"/>
+<text x="66" y="134" text-anchor="start" font-size="17" font-weight="700" fill="#17232a">audit.jsonl   /   Одна строка JSON на завершённый запуск</text>
+<rect x="68" y="150" width="1024" height="46" fill="#e3eaee"/>
+<text x="86" y="180" text-anchor="start" font-size="18" font-weight="700" fill="#17232a">Поле</text>
+<text x="313" y="180" text-anchor="start" font-size="18" font-weight="700" fill="#17232a">Тип</text>
+<text x="600" y="180" text-anchor="start" font-size="18" font-weight="700" fill="#17232a">Ограничение</text>
+<rect x="68" y="196" width="1024" height="46" fill="#f5f7f8"/>
+<text x="86" y="226" text-anchor="start" font-size="18" font-weight="400" fill="#455861">id</text>
+<text x="313" y="226" text-anchor="start" font-size="18" font-weight="400" fill="#455861">UUID v4 · строка</text>
+<text x="600" y="226" text-anchor="start" font-size="18" font-weight="400" fill="#455861">Уникальный ID попытки, создаётся сервисом</text>
+<rect x="68" y="242" width="1024" height="46" fill="#ffffff"/>
+<text x="86" y="272" text-anchor="start" font-size="18" font-weight="400" fill="#455861">timestamp</text>
+<text x="313" y="272" text-anchor="start" font-size="18" font-weight="400" fill="#455861">Строка ISO 8601</text>
+<text x="600" y="272" text-anchor="start" font-size="18" font-weight="400" fill="#455861">Время записи в UTC</text>
+<rect x="68" y="288" width="1024" height="46" fill="#f5f7f8"/>
+<text x="86" y="318" text-anchor="start" font-size="18" font-weight="400" fill="#455861">profile</text>
+<text x="313" y="318" text-anchor="start" font-size="18" font-weight="400" fill="#455861">Строка</text>
+<text x="600" y="318" text-anchor="start" font-size="18" font-weight="400" fill="#455861">strict или standard</text>
+<rect x="68" y="334" width="1024" height="46" fill="#ffffff"/>
+<text x="86" y="364" text-anchor="start" font-size="18" font-weight="400" fill="#455861">status</text>
+<text x="313" y="364" text-anchor="start" font-size="18" font-weight="400" fill="#455861">Строка</text>
+<text x="600" y="364" text-anchor="start" font-size="18" font-weight="400" fill="#455861">Один из шести статусов контракта API</text>
+<rect x="68" y="380" width="1024" height="46" fill="#f5f7f8"/>
+<text x="86" y="410" text-anchor="start" font-size="18" font-weight="400" fill="#455861">duration_ms</text>
+<text x="313" y="410" text-anchor="start" font-size="18" font-weight="400" fill="#455861">Целое число</text>
+<text x="600" y="410" text-anchor="start" font-size="18" font-weight="400" fill="#455861">Не меньше 0, включает очистку контейнера</text>
+<text x="32" y="481" text-anchor="start" font-size="16" font-weight="400" fill="#455861">Легенда. Каждая строка описывает одно обязательное поле. Код, ключ и вывод программы не сохраняются.</text>
+</svg>

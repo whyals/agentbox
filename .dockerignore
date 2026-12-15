@@ -1,0 +1,7 @@
+*
+!entry.sh
+!bootstrap.py
+!src/
+!src/*.py
+!requirements.txt
+**/__pycache__
