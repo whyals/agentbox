@@ -1,12 +1,15 @@
 import json
 import os
 import sys
+import tempfile
 from pathlib import Path
 
 payload = json.load(sys.stdin)
-Path("/tmp/main.py").write_text(payload["code"], encoding="utf-8")
-with open("/tmp/input.txt", "w+b") as data:
+script = Path.cwd() / "main.py"
+with script.open("x", encoding="utf-8") as source:
+    source.write(payload["code"])
+with tempfile.TemporaryFile(dir=script.parent) as data:
     data.write(payload["stdin"].encode("utf-8"))
     data.seek(0)
     os.dup2(data.fileno(), 0)
-os.execv(sys.executable, [sys.executable, "-I", "-B", "/tmp/main.py"])
+os.execv(sys.executable, [sys.executable, "-I", "-B", str(script)])

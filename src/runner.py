@@ -8,7 +8,7 @@ from uuid import uuid4
 
 from src.domain import Limits, Status
 
-IMAGE = "agentbox-runner:0.2.0"
+IMAGE = os.getenv("RUNNER_IMAGE", "agentbox-runner:0.3.0")
 
 
 def collect(proc: subprocess.Popen[bytes], deadline: float, limit: int) -> tuple[Status, str]:
@@ -40,6 +40,7 @@ def execute(code: str, limits: Limits, stdin: str) -> tuple[Status, str]:
         "--name",
         name,
         "--pull=never",
+        "--label=agentbox.role=runner",
         "--network=none",
         f"--memory={limits.memory_mb * 1000000}",
         f"--memory-swap={limits.memory_mb * 1000000}",
@@ -47,8 +48,7 @@ def execute(code: str, limits: Limits, stdin: str) -> tuple[Status, str]:
         f"--pids-limit={limits.processes}",
         "--user=65534:65534",
         "--read-only",
-        "--tmpfs",
-        "/tmp:rw,noexec,nosuid,size=16m",
+        "--tmpfs=/tmp:rw,noexec,nosuid,size=16m",
         "--workdir=/tmp",
         "--cap-drop=ALL",
         "--security-opt=no-new-privileges",
