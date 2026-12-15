@@ -15,7 +15,7 @@ macOS arm64, Python 3.11.9 для тестов, Docker Engine 29.2.1 в Colima, 
 | Ruff, mypy и проверка зависимостей uv pip check | Ошибок нет |
 | detect-secrets | При локальной проверке секретов не найдено |
 | Сборка и запуск | Оба образа собраны, API запущен через Docker Compose |
-| GitHub Actions | [Результат CI указан в README](../../README.md#непрерывная-интеграция) |
+| GitHub Actions | [Результат CI указан в README](../../README.md#cicd) |
 
 [JUnit](junit.xml) · [Покрытие](coverage.xml) · [Ответы API](responses.txt) · [Тесты](../../tests/test_service.py)
 

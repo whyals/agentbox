@@ -40,13 +40,13 @@
 Пока один скрипт выполняется, второй запрос получает HTTP 429. Если программа превышает лимит памяти, сервис возвращает `memory_limit` и снова принимает запросы.
 
 - [Отчёт КТ-3](KT3.pdf)
-- [Программа и методика испытаний](docs/acceptance/psi.md)
-- [Результаты проверок и поставки](docs/quality/report.md)
-- [Клиент для приёмки](api/acceptance.py)
+- [ПСИ](docs/acceptance/psi.md)
+- [Отчёт о качестве](docs/quality/report.md)
+- [Скрипт проверки API](api/acceptance.py)
 
 Подключение агента пока не входит в MVP. Для проверки клиент отправляет готовые скрипты.
 
-### Непрерывная интеграция
+### CI/CD
 
 После успешных тестов GitHub Actions передаёт два образа на отдельную временную машину. Там проверяются контрольные суммы и запускаются сценарии приёмки. Для повторного прогона откройте Actions → AgentBox → Run workflow.
 
@@ -105,5 +105,7 @@ python -m pytest -q --cov=src --cov-report=term-missing
 |---|---|---|---|
 | КТ-1 | [`cp1-r2`](https://github.com/whyals/agentbox/tree/cp1-r2) | [`eaa866b`](https://github.com/whyals/agentbox/commit/eaa866bf058132b63133a4d081697eece52651b3) | [Отчёт](KT1.pdf) · [Требования и сценарии](#кт-1) |
 | КТ-2 | [`cp2`](https://github.com/whyals/agentbox/tree/cp2) | [`d053acf`](https://github.com/whyals/agentbox/commit/d053acf1773879688912ad2f96d9d65ee943a4d6) | [Архитектура и API](#кт-2) · [CI](https://github.com/whyals/agentbox/actions/runs/49440597760) |
-| КТ-3 | `cp3` | — | [Тесты и автоматическая поставка](#кт-3) |
+| КТ-3 | `cp3` | — | [MVP и CI/CD](#кт-3) |
 | КТ-4 | — | — | — |
+
+При разработке проекта использовался ИИ для помощи в проектировании, реализации отдельных модулей, тестировании и подготовке документации.

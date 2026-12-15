@@ -1,6 +1,6 @@
 # Связь требований с реализацией
 
-КТ-3 · 0.3.0 · [User Stories](stories.md) · [НФТ](nfr.md) · [Схемы](../architecture/architecture.md) · [Тесты](../../tests/test_service.py) · [Модульные тесты](../../tests/test_rules.py) · [Прогоны CI](../../README.md#непрерывная-интеграция) · [Проверки Docker](../../tests/test_runtime.py) · [Результаты КТ-3](../quality/report.md)
+КТ-3 · 0.3.0 · [User Stories](stories.md) · [НФТ](nfr.md) · [Схемы](../architecture/architecture.md) · [Тесты](../../tests/test_service.py) · [Модульные тесты](../../tests/test_rules.py) · [Прогоны CI](../../README.md#cicd) · [Проверки Docker](../../tests/test_runtime.py) · [Результаты КТ-3](../quality/report.md)
 
 PASS означает успешную локальную проверку. PLAN означает запланированную проверку. Сценарии AT описаны в [методике](../acceptance/psi.md).
 
