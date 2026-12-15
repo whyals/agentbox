@@ -38,7 +38,7 @@ def start(i, title, refs):
         '<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="510" viewBox="0 0 1160 510" font-family="Arial, sans-serif"><rect width="1160" height="510" fill="white"/>'
     )
     text(32, 46, f"D-0{i}   /   {title}", 27, True, True)
-    text(32, 80, f"КТ-2   ·   0.2.0   ·   14.12.2026   ·   {refs}", 17, False, True)
+    text(32, 80, f"КТ-3   ·   0.3.0   ·   15.12.2026   ·   {refs}", 17, False, True)
 
 
 def finish(i, footer):
@@ -113,9 +113,9 @@ def deployment():
     start(3, "Развёртывание на учебном стенде", "ADR-003 · NFR-004, 005, 009, 011, 013, 014")
     boundary(237, 105, 898, 342, "Linux ВМ · Docker Engine · 4 CPU и 6 ГБ памяти")
     box(22, 169, 193, "Клиент на хосте", "127.0.0.1:18084")
-    box(354, 169, 301, "agentbox-api:cp2", "FastAPI · порт 8080")
+    box(354, 169, 301, "agentbox-api:0.3.0", "FastAPI · порт 8080")
     arrow(215, 218, 354, "HTTP")
-    box(835, 169, 275, "agentbox-runner:0.2.0", "UID 65534 · сеть отключена")
+    box(835, 169, 275, "agentbox-runner:0.3.0", "UID 65534 · сеть отключена")
     arrow(655, 218, 835, "Docker CLI *")
     box(354, 339, 301, "Том audit", "/data/audit.jsonl")
     down(504, 249, 339, "Запись")

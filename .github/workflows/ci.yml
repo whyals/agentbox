@@ -2,10 +2,16 @@ name: AgentBox
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
+defaults:
+  run:
+    shell: bash
+env:
+  API_IMAGE: agentbox-api:0.3.0
+  RUNNER_IMAGE: agentbox-runner:0.3.0
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,15 +28,35 @@ jobs:
           python -m pip check
           detect-secrets scan --all-files --exclude-files '(^|/)([.]git|[.]venv|[.]mypy_cache|[.]ruff_cache|__pycache__)/' . > "$RUNNER_TEMP/scan.json"
           python -c 'import json,sys; hits=json.load(open(sys.argv[1]))["results"]; print(list(hits)); sys.exit(bool(hits))' "$RUNNER_TEMP/scan.json"
+          pipx run bandit -r src bootstrap.py -ll -f txt | tee bandit.txt
       - name: Build and verify
         run: |
           export API_KEY="$(openssl rand -hex 24)"
-          docker compose --profile build build runner api
-          python -m pytest -q --cov=src --cov-report=term-missing --cov-report=xml --junitxml=junit.xml
-          docker compose up -d --wait api
+          docker compose --profile build build runner api 2>&1 | tee build.log
+          python -m pytest -q --cov=src --cov-report=term-missing --cov-report=xml --cov-fail-under=70 --junitxml=junit.xml
+          python -m coverage report --include='src/service.py' --fail-under=80
+          docker compose up -d --wait --no-build api
+          trap 'docker compose down -v' EXIT
           python api/demo.py | tee demo.log
-          docker compose down
-        shell: bash
+          docker save -o api.tar "$API_IMAGE"
+          docker save -o runner.tar "$RUNNER_IMAGE"
+          sha256sum api.tar runner.tar > SHA256SUMS
+          docker image inspect --format '{{.Id}}' "$API_IMAGE" "$RUNNER_IMAGE" > image-ids
+      - name: Scan dependencies and images
+        run: |
+          scanner=aquasec/trivy:latest
+          docker pull "$scanner"
+          mkdir scan-input
+          cp requirements*.txt scan-input/
+          docker run --rm -v "$PWD/scan-input:/project:ro" -v db:/root/.cache/ "$scanner" fs --format json --scanners vuln --severity HIGH,CRITICAL /project > dependencies.json
+          for image in api runner; do
+            docker run --rm -v "$PWD/$image.tar:/image.tar:ro" -v db:/root/.cache/ "$scanner" image --input /image.tar --format json --scanners vuln --severity HIGH,CRITICAL > "$image-scan.json"
+          done
+          jq -s -e '
+            [.[].Results[]?.Vulnerabilities[]?] as $items |
+            ($items | group_by(.Severity) | map({severity: .[0].Severity, count: length})),
+            (all($items[]; .Severity != "CRITICAL" and .Severity != "HIGH"))
+          ' dependencies.json api-scan.json runner-scan.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -38,4 +64,65 @@ jobs:
           path: |
             coverage.xml
             junit.xml
+            build.log
             demo.log
+            bandit.txt
+            dependencies.json
+            *-scan.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: images-${{ github.sha }}
+          retention-days: 7
+          path: |
+            api.tar
+            runner.tar
+            SHA256SUMS
+            image-ids
+  deploy:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: images-${{ github.sha }}
+      - name: Deploy and check
+        run: |
+          export API_KEY="$(openssl rand -hex 24)"
+          sha256sum -c SHA256SUMS
+          docker load -i api.tar
+          docker load -i runner.tar
+          docker image inspect --format '{{.Id}}' "$API_IMAGE" "$RUNNER_IMAGE" | diff - image-ids
+          docker run -d --name registry -p 127.0.0.1:5000:5000 registry:2
+          publish() {
+            local name="127.0.0.1:5000/$1:$GITHUB_SHA"
+            docker tag "$2" "$name"
+            docker push "$name" >&2
+            docker image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$name" | grep "^127.0.0.1:5000/$1@sha256:"
+          }
+          api_ref=$(publish api "$API_IMAGE")
+          runner_ref=$(publish runner "$RUNNER_IMAGE")
+          export API_IMAGE="$api_ref" RUNNER_IMAGE="$runner_ref"
+          docker pull "$API_IMAGE"
+          docker pull "$RUNNER_IMAGE"
+          docker image inspect --format '{{.Id}}' "$API_IMAGE" "$RUNNER_IMAGE" | diff - image-ids
+          printf '%s\n' "$GITHUB_SHA" "$API_IMAGE" "$RUNNER_IMAGE" | tee deployment.txt
+          docker version --format '{{.Server.Version}}' >> deployment.txt
+          docker info --format '{{.NCPU}} {{.MemTotal}}' >> deployment.txt
+          docker compose up -d --wait --no-build --pull never api
+          python3 api/acceptance.py | tee -a deployment.txt
+          test -z "$(docker ps -aq --filter label=agentbox.role=runner)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acceptance-${{ github.sha }}
+          path: |
+            deployment.txt
+            acceptance.json
+      - if: always()
+        run: |
+          export API_KEY="$(openssl rand -hex 24)"
+          docker compose down -v

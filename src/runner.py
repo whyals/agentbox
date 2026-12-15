@@ -8,7 +8,7 @@ from uuid import uuid4
 
 from src.domain import Limits, Status
 
-IMAGE = "agentbox-runner:0.2.0"
+IMAGE = os.getenv("RUNNER_IMAGE", "agentbox-runner:0.3.0")
 
 
 def collect(proc: subprocess.Popen[bytes], deadline: float, limit: int) -> tuple[Status, str]:
@@ -32,6 +32,21 @@ def collect(proc: subprocess.Popen[bytes], deadline: float, limit: int) -> tuple
     return ("ok" if rc == 0 else "error"), buf.decode("utf8", "replace").replace("\x00", "�")
 
 
+def oom_killed(name: str, returncode: int | None) -> bool:
+    for delay in (0, 0.05, 0.15, 0.3) if returncode == 137 else (0,):
+        if delay:
+            time.sleep(delay)
+        state = subprocess.run(
+            ["docker", "inspect", "--format", "{{.State.OOMKilled}}", name],
+            check=True,
+            capture_output=True,
+            timeout=3,
+        )
+        if state.stdout.strip() == b"true":
+            return True
+    return False
+
+
 def execute(code: str, limits: Limits, stdin: str) -> tuple[Status, str]:
     name = "agentbox-" + uuid4().hex
     cmd = [
@@ -40,6 +55,7 @@ def execute(code: str, limits: Limits, stdin: str) -> tuple[Status, str]:
         "--name",
         name,
         "--pull=never",
+        "--label=agentbox.role=runner",
         "--network=none",
         f"--memory={limits.memory_mb * 1000000}",
         f"--memory-swap={limits.memory_mb * 1000000}",
@@ -47,8 +63,7 @@ def execute(code: str, limits: Limits, stdin: str) -> tuple[Status, str]:
         f"--pids-limit={limits.processes}",
         "--user=65534:65534",
         "--read-only",
-        "--tmpfs",
-        "/tmp:rw,noexec,nosuid,size=16m",
+        "--tmpfs=/tmp:rw,noexec,nosuid,size=16m",
         "--workdir=/tmp",
         "--cap-drop=ALL",
         "--security-opt=no-new-privileges",
@@ -65,15 +80,8 @@ def execute(code: str, limits: Limits, stdin: str) -> tuple[Status, str]:
         ) as proc:
             try:
                 status, output = collect(proc, deadline, limits.output_bytes)
-                if status == "error":
-                    state = subprocess.run(
-                        ["docker", "inspect", "--format", "{{.State.OOMKilled}}", name],
-                        check=True,
-                        capture_output=True,
-                        timeout=3,
-                    )
-                    if state.stdout.strip() == b"true":
-                        return "memory_limit", ""
+                if status == "error" and oom_killed(name, proc.returncode):
+                    return "memory_limit", ""
                 return status, output
             except subprocess.TimeoutExpired:
                 return "timeout", ""

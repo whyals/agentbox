@@ -10,3 +10,6 @@ files = ["src"]
 [tool.pytest.ini_options]
 testpaths=["tests"]
 pythonpath=["."]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 15
