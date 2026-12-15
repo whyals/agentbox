@@ -13,3 +13,6 @@ pythonpath=["."]
 
 [tool.ruff.lint.mccabe]
 max-complexity = 15
+
+[tool.coverage.run]
+include = ["src/*.py", "bootstrap.py"]

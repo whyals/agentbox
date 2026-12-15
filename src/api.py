@@ -13,7 +13,7 @@ from src import service
 from src.domain import PROFILES, Failure, Limits, Result, Script, TimeoutExceeded
 from src.runner import execute
 
-app = FastAPI(title="AgentBox", version="0.3.0", docs_url=None, redoc_url=None)
+app = FastAPI(title="AgentBox", version="0.4.0", docs_url=None, redoc_url=None)
 header = APIKeyHeader(name="X-API-Key", auto_error=False)
 
 

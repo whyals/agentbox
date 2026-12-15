@@ -4,7 +4,14 @@
 
 Автор проекта — Дмитрий Шабшай.
 
-В репозитории есть код сервиса, документация, тесты, настройки CI/CD и инструкция по запуску.
+## Вклад в проект
+
+| Артефакт | Ответственность | Проверка | Вклад |
+|---|---|---|---|
+| [Требования](docs/requirements/stories.md) | Сценарии MVP | [Критерии приёмки](docs/requirements/traceability.md) | Выбор профилей и правил обработки ошибок |
+| [Сервис](src/) | API, контейнеры и журнал | [Тесты](tests/) | Ограничение времени и памяти, сохранение результатов |
+| [CI/CD](.github/workflows/ci.yml) | Сборка и развёртывание | [Результаты проверки](docs/acceptance/psi.md) | Проверки API, восстановления и отката |
+| [Документация](docs/) | Инструкции и демонстрация | [Журнал проверок](docs/quality/rc/deploy.txt) | Сценарий запуска и сверка результатов |
 
 ## КТ-1
 
@@ -40,19 +47,30 @@
 Пока один скрипт выполняется, второй запрос получает HTTP 429. Если программа превышает лимит памяти, сервис возвращает `memory_limit` и снова принимает запросы.
 
 - [Отчёт КТ-3](KT3.pdf)
-- [ПСИ](docs/acceptance/psi.md)
-- [Отчёт о качестве](docs/quality/report.md)
+- [ПСИ](https://github.com/whyals/agentbox/blob/cp3/docs/acceptance/psi.md)
+- [Отчёт о качестве](https://github.com/whyals/agentbox/blob/cp3/docs/quality/report.md)
 - [Скрипт проверки API](api/acceptance.py)
 
 Подключение агента пока не входит в MVP. Для проверки клиент отправляет готовые скрипты.
 
-### CI/CD
+## КТ-4
 
-После успешных тестов GitHub Actions передаёт два образа на отдельную временную машину. Там проверяются контрольные суммы и запускаются сценарии приёмки. Для повторного прогона откройте Actions → AgentBox → Run workflow.
+В версии 0.4.0 проверены резервное копирование журнала, восстановление данных в пустом томе и откат на версию 0.3.0. После восстановления все 26 записей совпали с исходными.
+
+- [Отчёт КТ-4](KT4.pdf)
+- [ПСИ и результаты проверки](docs/acceptance/psi.md)
+- [Отчёт о качестве](docs/quality/report.md)
+- [Runbook](docs/operations/runbook.md)
+- [Презентация](docs/defense/pitch.pdf)
+- [Сценарий демонстрации](docs/defense/demo.md)
+
+## CI/CD
+
+После успешных тестов GitHub Actions передаёт два образа на отдельную временную машину. Там проверяются контрольные суммы, сценарии приёмки и восстановление журнала. Для повторного запуска откройте Actions → AgentBox → Run workflow.
 
 [Конфигурация](.github/workflows/ci.yml) · [Прогоны GitHub Actions](https://github.com/whyals/agentbox/actions/workflows/ci.yml)
 
-### Локальный запуск
+## Локальный запуск
 
 - **ОС:** Linux или macOS
 - **Зависимости:** Python 3.11–3.12, Docker Engine с поддержкой Linux-контейнеров и Docker Compose v2
@@ -85,9 +103,9 @@ docker compose exec -T api cat /data/audit.jsonl
 
 Остановка с сохранением тома журнала — `docker compose down`.
 
-### Тесты
+## Тесты
 
-Нужны работающий Docker, предварительно собранный образ исполнителя и Python на хосте. Тесты создают временные журналы и не используют рабочий ключ.
+Нужны работающий Docker, предварительно собранный образ для запуска кода и Python на хосте. Тесты создают временные журналы и не используют рабочий ключ.
 
 ```sh
 python3 -m venv .venv
@@ -96,7 +114,8 @@ python -m pip install -r requirements-dev.txt
 ruff format --check src tests api bootstrap.py docs/architecture
 ruff check src tests api bootstrap.py docs/architecture
 mypy
-python -m pytest -q --cov=src --cov-report=term-missing
+python -m pytest -q --cov --cov-report=term-missing --cov-fail-under=70
+python -m coverage report --include='src/service.py,src/domain.py' --fail-under=80
 ```
 
 ## Контрольные точки
@@ -106,6 +125,6 @@ python -m pytest -q --cov=src --cov-report=term-missing
 | КТ-1 | [`cp1-r2`](https://github.com/whyals/agentbox/tree/cp1-r2) | [`eaa866b`](https://github.com/whyals/agentbox/commit/eaa866bf058132b63133a4d081697eece52651b3) | [Отчёт](KT1.pdf) · [Требования и сценарии](#кт-1) |
 | КТ-2 | [`cp2`](https://github.com/whyals/agentbox/tree/cp2) | [`d053acf`](https://github.com/whyals/agentbox/commit/d053acf1773879688912ad2f96d9d65ee943a4d6) | [Архитектура и API](#кт-2) · [CI](https://github.com/whyals/agentbox/actions/runs/49440597760) |
 | КТ-3 | [`cp3`](https://github.com/whyals/agentbox/tree/cp3) | [`2dac89e`](https://github.com/whyals/agentbox/commit/2dac89ed3941c4ab6986e3d63e449dcec8ce79c3) | [MVP и CI/CD](#кт-3) · [CI](https://github.com/whyals/agentbox/actions/runs/49465409585) |
-| КТ-4 | — | — | — |
+| КТ-4 | — | — | [Версия 0.4.0](#кт-4) |
 
 При разработке проекта использовался ИИ для помощи в проектировании, реализации отдельных модулей, тестировании и подготовке документации.

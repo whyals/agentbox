@@ -1,0 +1,6 @@
+13 files already formatted
+All checks passed!
+Success: no issues found in 5 source files
+Using Python 3.11.9 environment at: <venv>
+Checked 33 packages in 91ms
+All installed packages are compatible

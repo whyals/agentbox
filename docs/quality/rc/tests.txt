@@ -1,0 +1,61 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.9, pytest-8.4.1, pluggy-1.7.0 -- <venv>/bin/python
+rootdir: .
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-6.2.1, anyio-4.16.0
+collecting ... collected 31 items
+
+tests/test_bootstrap.py::test_bootstrap PASSED                           [  3%]
+tests/test_rules.py::test_timeout_boundaries[strict-3] PASSED            [  6%]
+tests/test_rules.py::test_timeout_boundaries[standard-10] PASSED         [  9%]
+tests/test_rules.py::test_short_timeout_preserves_other_limits PASSED    [ 12%]
+tests/test_rules.py::test_partial_write_keeps_previous_records PASSED    [ 16%]
+tests/test_rules.py::test_delayed_oom_confirmation PASSED                [ 19%]
+tests/test_rules.py::test_exit_code_alone_is_not_oom PASSED              [ 22%]
+tests/test_runtime.py::test_running_container[strict-128] PASSED         [ 25%]
+tests/test_runtime.py::test_running_container[standard-256] PASSED       [ 29%]
+tests/test_runtime.py::test_memory_limit_and_recovery PASSED             [ 32%]
+tests/test_runtime.py::test_unavailable_socket PASSED                    [ 35%]
+tests/test_service.py::test_profiles PASSED                              [ 38%]
+tests/test_service.py::test_auth PASSED                                  [ 41%]
+tests/test_service.py::test_validation PASSED                            [ 45%]
+tests/test_service.py::test_busy PASSED                                  [ 48%]
+tests/test_service.py::test_audit PASSED                                 [ 51%]
+tests/test_service.py::test_timeout PASSED                               [ 54%]
+tests/test_service.py::test_output PASSED                                [ 58%]
+tests/test_service.py::test_isolation PASSED                             [ 61%]
+tests/test_service.py::test_environment[strict] PASSED                   [ 64%]
+tests/test_service.py::test_environment[standard] PASSED                 [ 67%]
+tests/test_service.py::test_runtime_failure PASSED                       [ 70%]
+tests/test_service.py::test_log_failure PASSED                           [ 74%]
+tests/test_service.py::test_timeout_policy PASSED                        [ 77%]
+tests/test_service.py::test_large_source PASSED                          [ 80%]
+tests/test_service.py::test_key_matrix PASSED                            [ 83%]
+tests/test_service.py::test_health_down PASSED                           [ 87%]
+tests/test_service.py::test_contract PASSED                              [ 90%]
+tests/test_service.py::test_limits PASSED                                [ 93%]
+tests/test_service.py::test_repeat_after_timeout PASSED                  [ 96%]
+tests/test_service.py::test_auth_precedes_body_validation PASSED         [100%]
+
+=============================== warnings summary ===============================
+<venv>/lib/python3.11/site-packages/fastapi/testclient.py:1
+  <venv>/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.11.9-final-0 _______________
+
+Name              Stmts   Miss  Cover   Missing
+-----------------------------------------------
+bootstrap.py         14      0   100%
+src/__init__.py       0      0   100%
+src/api.py           48      0   100%
+src/domain.py        36      0   100%
+src/runner.py        54      3    94%   31, 88-89
+src/service.py       40      0   100%
+-----------------------------------------------
+TOTAL               192      3    98%
+Required test coverage of 70% reached. Total coverage: 98.44%
+======================== 31 passed, 1 warning in 20.51s ========================

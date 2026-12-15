@@ -8,7 +8,7 @@ from uuid import uuid4
 
 from src.domain import Limits, Status
 
-IMAGE = os.getenv("RUNNER_IMAGE", "agentbox-runner:0.3.0")
+IMAGE = os.getenv("RUNNER_IMAGE", "agentbox-runner:0.4.0")
 
 
 def collect(proc: subprocess.Popen[bytes], deadline: float, limit: int) -> tuple[Status, str]:
@@ -80,7 +80,9 @@ def execute(code: str, limits: Limits, stdin: str) -> tuple[Status, str]:
         ) as proc:
             try:
                 status, output = collect(proc, deadline, limits.output_bytes)
-                if status == "error" and oom_killed(name, proc.returncode):
+                if status == "error" and (
+                    proc.returncode == 124 or oom_killed(name, proc.returncode)
+                ):
                     return "memory_limit", ""
                 return status, output
             except subprocess.TimeoutExpired:

@@ -65,6 +65,8 @@ def client_run(profile):
 
 
 def test_memory_limit_and_recovery(client):
+    for code in (124, 137):
+        assert execute(client, f"raise SystemExit({code})").json()["status"] == "error"
     previous = set(active())
     result = execute(client, "buf = bytearray(160_000_000)", "strict")
     assert result.status_code == 200
