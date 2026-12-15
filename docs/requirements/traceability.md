@@ -22,7 +22,7 @@ PASS означает успешную локальную проверку. PLAN
 | NFR-002 | Профили, D-05 | test_timeout_policy, test_timeout_boundaries, test_short_timeout_preserves_other_limits, [HTTP](../quality/report.md) | PASS |
 | NFR-003 | [runner.collect](../../src/runner.py), [D-02](../architecture/D-02.svg) | test_output | PASS |
 | NFR-004 | Временные файлы, D-03 | test_isolation, test_running_container | PASS |
-| NFR-005 | Docker, D-03 | test_limits, test_running_container, test_memory_limit_and_recovery | PASS |
+| NFR-005 | Docker, D-03 | test_limits, test_running_container, test_memory_limit_and_recovery, test_delayed_oom_confirmation, test_exit_code_alone_is_not_oom | PASS |
 | NFR-006 | Журнал, D-06 | test_audit и три ID из HTTP-прогона | PASS |
 | NFR-007 | Блокировка, D-02 | test_busy, test_running_container, AT-002 | PASS |
 | NFR-008 | Очистка, D-05 | test_repeat_after_timeout | PASS, [проверка очистки](../quality/report.md) |
