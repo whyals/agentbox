@@ -22,7 +22,7 @@
 
 | КТ | Тег | SHA | Материалы |
 |---|---|---|---|
-| КТ-1 | `cp1` | — | [Требования и сценарии](#кт-1) |
+| КТ-1 | [`cp1`](https://github.com/whyals/agentbox/tree/cp1) | [`09cdd4c`](https://github.com/whyals/agentbox/commit/09cdd4c0d505d4117922ecc1ed795abf4d9316e9) | [Требования и сценарии](#кт-1) · [Самопроверка](https://github.com/whyals/agentbox/pull/1) |
 | КТ-2 | — | — | — |
 | КТ-3 | — | — | — |
 | КТ-4 | — | — | — |
