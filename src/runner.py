@@ -80,7 +80,9 @@ def execute(code: str, limits: Limits, stdin: str) -> tuple[Status, str]:
         ) as proc:
             try:
                 status, output = collect(proc, deadline, limits.output_bytes)
-                if status == "error" and oom_killed(name, proc.returncode):
+                if status == "error" and (
+                    proc.returncode == 124 or oom_killed(name, proc.returncode)
+                ):
                     return "memory_limit", ""
                 return status, output
             except subprocess.TimeoutExpired:
