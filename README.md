@@ -1,6 +1,6 @@
 # Сэндбокс для запуска Python-кода ИИ-агентов
 
-Сервис нужен для запуска Python-скриптов, которые генерируют ИИ-агенты. Агент отправляет код через API и получает вывод, статус и ID запуска. Каждый скрипт выполняется в отдельном контейнере Docker с ограничениями по времени и памяти.
+ИИ-агент отправляет Python-скрипт через API. Сервис запускает его в отдельном контейнере Docker без доступа к рабочим папкам разработчика. Если скрипт зациклится, агент получит `timeout` и сможет отправить исправленный код. Обе попытки можно найти в журнале по ID.
 
 Автор проекта — Дмитрий Шабшай.
 
@@ -8,13 +8,14 @@
 
 ## КТ-1
 
-Первый сценарий показывает, как остановить зациклившуюся программу и запустить исправленный код. Во втором сценарии программа завершается с ошибкой Python. В обоих случаях разработчик может сверить ответ сервиса с записью в журнале.
+В первом сценарии агент исправляет зависший цикл, во втором получает ошибку деления на ноль. Для обоих сценариев определены ожидаемые ответы API и записи в журнале.
 
 - [Отчёт КТ-1](KT1.pdf)
 - [Паспорт проекта и бизнес-требования](docs/product/brief.md)
 - [User Story Map](docs/requirements/usm.md)
 - [Карта в формате SVG](docs/requirements/usm.svg)
 - [User Stories и критерии приёмки](docs/requirements/stories.md)
+- [Связь целей, историй и проверок](docs/requirements/stories.md#связь-целей-историй-и-проверок)
 - [Нефункциональные требования](docs/requirements/nfr.md)
 - [План работ](docs/plan/backlog.md)
 
@@ -102,9 +103,7 @@ python -m pytest -q --cov=src --cov-report=term-missing
 
 | КТ | Тег | SHA | Материалы |
 |---|---|---|---|
-| КТ-1 | [`cp1`](https://github.com/whyals/agentbox/tree/cp1) | [`09cdd4c`](https://github.com/whyals/agentbox/commit/09cdd4c0d505d4117922ecc1ed795abf4d9316e9) | [Требования и сценарии](#кт-1) · [Самопроверка](https://github.com/whyals/agentbox/pull/1) |
-| КТ-2 | [`cp2`](https://github.com/whyals/agentbox/tree/cp2) | [`d053acf`](https://github.com/whyals/agentbox/commit/d053acf1773879688912ad2f96d9d65ee943a4d6) | [Архитектура и API](#кт-2) · [CI](https://github.com/whyals/agentbox/actions/runs/49440597760) · [Самопроверка](https://github.com/whyals/agentbox/pull/2) |
+| КТ-1 | [`cp1-r2`](https://github.com/whyals/agentbox/tree/cp1-r2) | [`eaa866b`](https://github.com/whyals/agentbox/commit/eaa866bf058132b63133a4d081697eece52651b3) | [Отчёт](KT1.pdf) · [Требования и сценарии](#кт-1) |
+| КТ-2 | [`cp2`](https://github.com/whyals/agentbox/tree/cp2) | [`d053acf`](https://github.com/whyals/agentbox/commit/d053acf1773879688912ad2f96d9d65ee943a4d6) | [Архитектура и API](#кт-2) · [CI](https://github.com/whyals/agentbox/actions/runs/49440597760) |
 | КТ-3 | `cp3` | — | [Тесты и автоматическая поставка](#кт-3) |
 | КТ-4 | — | — | — |
-
-ИИ помогал проектировать сервис, писать и дорабатывать модули API и запуска кода в Docker, готовить тесты, проверять результаты, оформлять и форматировать отчёты.
